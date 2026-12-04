@@ -1,0 +1,7 @@
+# Optional. cp terraform.tfvars.example terraform.tfvars (gitignored); tofu loads it automatically.
+# Tenancy and region come from ~/.oci/config, the SSH key from ~/.ssh/cloud_lab.pub.
+
+# The one tunnel for SSH and all apps: Zero Trust > Networks > Tunnels > copy its token
+cloudflared_token = "eyJh..."
+
+budget_alert_email = "you@example.com"
