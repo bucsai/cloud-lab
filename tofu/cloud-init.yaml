@@ -2,6 +2,12 @@
 package_update: true
 package_upgrade: true
 
+# Rotate container logs: at most 3 x 10 MB per container.
+write_files:
+  - path: /etc/docker/daemon.json
+    content: |
+      {"log-driver": "json-file", "log-opts": {"max-size": "10m", "max-file": "3"}}
+
 packages:
   - docker.io
   - docker-compose-v2
