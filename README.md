@@ -17,16 +17,18 @@ flowchart LR
 1. Install OpenTofu and `cloudflared`. Put your SSH public key at `~/.ssh/cloud_lab.pub`.
 2. Create an OCI API key: Console > Profile > API keys > Add API key. Save the config snippet to `~/.oci/config`, and set `key_file` to the full path of the downloaded key. Use your home region.
 3. Copy a Cloudflare Tunnel token: Zero Trust > Networks > Tunnels.
-4. Provision:
+4. For the state, create an R2 bucket `cloudlab-tfstate` and an R2 API token with Object Read & Write on it.
+5. Provision:
    ```sh
    cd tofu
-   cp terraform.tfvars.example terraform.tfvars   # tunnel token + alert email
-   tofu init
+   cp backend.hcl.example backend.hcl             # R2 endpoint + keys
+   cp terraform.tfvars.example terraform.tfvars   # tunnel token, alert email, state passphrase
+   tofu init '-backend-config=backend.hcl'
    tofu apply
    ```
-5. In the tunnel, add a published application: `ssh.<your-domain>` → `ssh://localhost:22`.
-6. Protect it with a Cloudflare Access self-hosted application. Its policy must allow the email of the login method you use.
-7. Add this to `~/.ssh/config`, then run `ssh cloudlab`:
+6. In the tunnel, add a published application: `ssh.<your-domain>` → `ssh://localhost:22`.
+7. Protect it with a Cloudflare Access self-hosted application. Its policy must allow the email of the login method you use.
+8. Add this to `~/.ssh/config`, then run `ssh cloudlab`:
    ```
    Host cloudlab
      HostName ssh.<your-domain>

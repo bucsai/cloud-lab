@@ -71,3 +71,14 @@ variable "boot_volume_gb" {
     error_message = "Boot volume must be 50-200 GB (200 GB total is Always Free)."
   }
 }
+
+# Encrypts the state in R2. Keep it in your password manager: without it the state is unreadable.
+variable "state_passphrase" {
+  type      = string
+  sensitive = true
+
+  validation {
+    condition     = length(var.state_passphrase) >= 16
+    error_message = "Use at least 16 characters."
+  }
+}
